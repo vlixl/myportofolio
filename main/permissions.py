@@ -12,11 +12,6 @@ class IsPortfolioOwnerOrReadOnly(BasePermission):
 
 
 class IsPortfolioOwnerOrEditorOrReadOnly(BasePermission):
-    """For Achievements, use the existing Django change_achievement permission.
-
-    This follows the Tutorial 7 note allowing has_perm in place of an Editor
-    group membership check, while permitting only the owner to create/delete.
-    """
 
     def has_permission(self, request, view):
         if request.method in SAFE_METHODS:

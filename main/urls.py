@@ -1,6 +1,35 @@
 from django.urls import path
 
-from main.views import *
+# View Functions
+
+from .views.achievement_views import (
+    create_achievement, 
+    update_achievement, 
+    delete_achievement, 
+    get_achievements_json,
+    toggle_achievement_star,
+    create_achievement_ajax,
+)
+from .views.auth_views import (
+    register, 
+    login_user, 
+    logout_user,
+)
+from .views.main_views import (
+    show_main,
+)
+from .views.page_views import (
+    show_art,
+    show_education,
+)
+from .views.project_views import (
+    create_project,
+    show_projects,
+    delete_project,
+    get_projects_json,
+    toggle_project_star,
+    create_project_ajax,
+)
 
 app_name = "main"
 
