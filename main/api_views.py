@@ -1,5 +1,6 @@
 from django.shortcuts import get_object_or_404
 from rest_framework import status
+from rest_framework.request import Request
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.decorators import (
     api_view, authentication_classes, permission_classes,
@@ -12,6 +13,17 @@ from main.permissions import IsPortfolioOwnerOrReadOnly
 from main.serializers import ProjectSerializer, AchievementSerializer
 
 from main.permissions import IsPortfolioOwnerOrEditorOrReadOnly
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def api_logout(request: Request):
+    # Delete request.auth if it is not None, 
+    if request.auth:
+        request.auth.delete()
+        
+    # then return HTTP 204 No Content
+    return Response(status=status.HTTP_204_NO_CONTENT)
+
 
 ##################################################
 # Project API Views
