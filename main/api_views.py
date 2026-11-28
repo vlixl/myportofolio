@@ -5,7 +5,9 @@ from rest_framework.authentication import SessionAuthentication
 from rest_framework.decorators import (
     api_view, authentication_classes, permission_classes,
 )
-from rest_framework.permissions import IsAuthenticated
+from django.contrib.auth.forms import UserCreationForm
+from rest_framework.authtoken.models import Token
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
 from main.models import Project, Achievement
@@ -13,6 +15,27 @@ from main.permissions import IsPortfolioOwnerOrReadOnly
 from main.serializers import ProjectSerializer, AchievementSerializer
 
 from main.permissions import IsPortfolioOwnerOrEditorOrReadOnly
+
+@api_view(["POST"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def api_register(request: Request):
+    # Reuse the website's form so both register flows share the same rules
+    form = UserCreationForm(data={
+        "username": request.data.get("username", ""),
+        "password1": request.data.get("password1", ""),
+        "password2": request.data.get("password2", ""),
+    })
+    if not form.is_valid():
+        return Response(form.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    user = form.save()
+    token, _ = Token.objects.get_or_create(user=user)
+    return Response(
+        {"username": user.username, "token": token.key},
+        status=status.HTTP_201_CREATED,
+    )
+
 
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])

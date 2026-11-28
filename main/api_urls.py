@@ -8,7 +8,10 @@ urlpatterns = [
     path("auth/token/", obtain_auth_token, 
         name="api_token_auth"),
 
-    path("auth/logout/", api_logout, 
+    path("auth/register/", api_register,
+        name="api_register"),
+
+    path("auth/logout/", api_logout,
         name="api_logout"),
 
     path("projects/", project_list, 
