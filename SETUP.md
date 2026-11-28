@@ -43,6 +43,8 @@ python manage.py runserver
 
 ```
 
+## Additional Info
+
 ## Seeded accounts
 
 | Username    | Role                                              |
@@ -55,7 +57,7 @@ python manage.py runserver
 Passwords are defined in [`seed/users.py`](seed/users.py).
 
 
-## Running the Server
+### Running the Server
 
 To confirm the server is running, open these addresses in a browser:
 
@@ -65,7 +67,7 @@ To confirm the server is running, open these addresses in a browser:
 | http://localhost:8000/api/v1/projects/  | Project list as JSON          |
 | http://localhost:8000/admin/            | Django admin panel            |
 
-## API endpoints
+### API endpoints
 
 - All paths below start with `/api/v1/`. For example, `projects/` means `http://localhost:8000/api/v1/projects/`
 - `<id>` stands for the item's ID
@@ -110,4 +112,15 @@ To confirm the server is running, open these addresses in a browser:
 
 ```bash
 python manage.py test main
+```
+## PWS Deployment
+
+```bash
+git push pws main:master
+```
+
+Then, open the terminal and populate the database:
+
+```bash
+python manage.py shell < import.py 
 ```
